@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="A cute classic Snake game with circular body segments. Play on desktop or mobile!">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f1923">
+  <link rel="icon" href="icon.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="icon.jpg">
+  <title>🐍 Snakey — Classic Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-left">
+        <img src="icon.jpg" alt="Snakey" class="logo-icon">
+        <h1>Snakey</h1>
+      </div>
+      <div class="header-right">
+        <div class="score-box" id="score-box">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box best">
+          <span class="score-label">BEST</span>
+          <span class="score-value" id="best-score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Canvas Container -->
+    <main id="game-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Overlay: Start / Game Over -->
+      <div id="overlay" class="overlay visible">
+        <div class="overlay-content">
+          <img src="icon.jpg" alt="Snakey" class="overlay-icon bounce">
+          <h2 id="overlay-title">Snakey</h2>
+          <p id="overlay-subtitle">A cute classic snake game</p>
+          <div id="overlay-score-section" class="hidden">
+            <div class="final-score">
+              <span class="final-score-label">Score</span>
+              <span class="final-score-value" id="final-score">0</span>
+            </div>
+            <div id="new-best" class="new-best hidden">🎉 New Best!</div>
+          </div>
+          <button id="play-btn" class="play-btn">
+            <span id="play-btn-text">Play</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <p class="hint" id="hint-text">Use arrow keys or swipe to move</p>
+        </div>
+      </div>
+
+      <!-- Pause indicator -->
+      <div id="pause-indicator" class="pause-indicator hidden">
+        <span>⏸ PAUSED</span>
+        <small>Press Space to resume</small>
+      </div>
+    </main>
+
+    <!-- Mobile D-Pad Controls -->
+    <div id="mobile-controls" class="mobile-controls">
+      <button class="dpad-btn up" id="btn-up" aria-label="Move Up">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+      </button>
+      <button class="dpad-btn left" id="btn-left" aria-label="Move Left">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l8-8v5h8v6h-8v5z"/></svg>
+      </button>
+      <button class="dpad-btn right" id="btn-right" aria-label="Move Right">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 12l-8 8v-5h-8v-6h8v-5z"/></svg>
+      </button>
+      <button class="dpad-btn down" id="btn-down" aria-label="Move Down">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20l8-8h-5v-8h-6v8h-5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

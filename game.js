@@ -22,6 +22,9 @@
   const bestScoreEl     = document.getElementById('best-score');
   const scoreBox        = document.getElementById('score-box');
   const pauseIndicator  = document.getElementById('pause-indicator');
+  const pauseBtn        = document.getElementById('pause-btn');
+  const pauseBtnIcon    = document.getElementById('pause-btn-icon');
+  const resumeBtn       = document.getElementById('resume-btn');
 
   // ── Constants ──
   const GRID_SIZE     = 20;       // number of cells
@@ -327,6 +330,7 @@
     newBestEl.classList.toggle('hidden', !isNewBest);
     playBtnText.textContent = 'Play Again';
     hintText.textContent = 'Use arrow keys or swipe to move';
+    pauseBtn.classList.add('hidden');
     overlay.classList.add('visible');
   }
 
@@ -613,6 +617,8 @@
   function startGame() {
     overlay.classList.remove('visible');
     pauseIndicator.classList.add('hidden');
+    pauseBtn.classList.remove('hidden');
+    updatePauseBtnIcon(false);
     resetGame();
     isRunning = true;
     gameLoop = setInterval(tick, speed);
@@ -673,11 +679,47 @@
     if (isPaused) {
       clearInterval(gameLoop);
       pauseIndicator.classList.remove('hidden');
+      // Pause active bomb timers by storing elapsed time
+      const now = Date.now();
+      for (const b of bombs) {
+        if (!b.detonated) b._pausedElapsed = now - b.spawnTime;
+      }
     } else {
+      // Resume bomb timers from where they left off
+      const now = Date.now();
+      for (const b of bombs) {
+        if (!b.detonated && b._pausedElapsed !== undefined) {
+          b.spawnTime = now - b._pausedElapsed;
+          delete b._pausedElapsed;
+        }
+      }
       gameLoop = setInterval(tick, speed);
       pauseIndicator.classList.add('hidden');
     }
+    updatePauseBtnIcon(isPaused);
   }
+
+  function updatePauseBtnIcon(paused) {
+    if (paused) {
+      // Show play triangle
+      pauseBtnIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+    } else {
+      // Show pause bars
+      pauseBtnIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+    }
+  }
+
+  // Pause button in header
+  pauseBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    togglePause();
+  });
+
+  // Resume button inside pause overlay
+  resumeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (isPaused) togglePause();
+  });
 
   // ── Touch / Swipe Controls ──
   let touchStartX, touchStartY;

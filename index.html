@@ -29,6 +29,12 @@
           <span class="score-label">BEST</span>
           <span class="score-value" id="best-score">0</span>
         </div>
+        <button id="pause-btn" class="pause-btn hidden" aria-label="Pause / Resume">
+          <svg id="pause-btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -60,7 +66,8 @@
       <!-- Pause indicator -->
       <div id="pause-indicator" class="pause-indicator hidden">
         <span>⏸ PAUSED</span>
-        <small>Press Space to resume</small>
+        <button id="resume-btn" class="resume-btn">▶ Resume</button>
+        <small>or press Space</small>
       </div>
     </main>
 

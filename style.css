@@ -286,6 +286,34 @@ body {
   margin-top: 4px;
 }
 
+/* ---- Pause Button (Header) ---- */
+.pause-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.pause-btn:hover {
+  background: var(--accent);
+  color: var(--bg-deep);
+  border-color: var(--accent);
+}
+
+.pause-btn:active {
+  transform: scale(0.9);
+}
+
 /* ---- Pause Indicator ---- */
 .pause-indicator {
   position: absolute;
@@ -295,8 +323,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 16px 28px;
+  gap: 8px;
+  padding: 24px 36px;
   background: var(--glass);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
@@ -315,6 +343,35 @@ body {
 .pause-indicator small {
   font-size: 0.7rem;
   color: var(--text-muted);
+}
+
+/* Resume button inside pause overlay */
+.resume-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--accent), #22c55e);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.resume-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px var(--accent-glow);
+}
+
+.resume-btn:active {
+  transform: scale(0.95);
 }
 
 /* ---- Mobile D-Pad Controls ---- */
